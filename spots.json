@@ -1,0 +1,640 @@
+{
+  "calibration": {
+    "lonL": -5.74,
+    "lonR": 10.07,
+    "latT": 50.7,
+    "latB": 42.9
+  },
+  "spots": [
+    {
+      "titre": "La Clusaz",
+      "lat": 46.135,
+      "lon": 5.7737,
+      "videoId": "vzKv8l_6OUo",
+      "aVerifier": 0
+    },
+    {
+      "titre": "La Joyère",
+      "lat": 46.0032,
+      "lon": 5.7118,
+      "videoId": "38vbupTjC8A",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Petit Ballon",
+      "lat": 48.2685,
+      "lon": 5.8885,
+      "videoId": "5BPtsitDVqc",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Rimbach",
+      "lat": 48.0591,
+      "lon": 5.8267,
+      "videoId": "ZKnPYzgaW24",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Steinbach",
+      "lat": 48.4082,
+      "lon": 5.9327,
+      "videoId": "u1eXDHWQz-A",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Jour Blanc",
+      "lat": 48.0436,
+      "lon": 5.915,
+      "videoId": "LwdRZLLam0o",
+      "aVerifier": 0
+    },
+    {
+      "titre": "La Clusaz",
+      "lat": 46.1273,
+      "lon": 5.6147,
+      "videoId": "NE0codlzQ50",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Roderen",
+      "lat": 48.5323,
+      "lon": 5.8178,
+      "videoId": "PFhU6ml9A74",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Mittelwihr",
+      "lat": 48.2453,
+      "lon": 6.2772,
+      "videoId": "VriNCvDvVRg",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Zimmerbach",
+      "lat": 48.3772,
+      "lon": 6.4185,
+      "videoId": "RrzgRF8WZKU",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Treh",
+      "lat": 48.3694,
+      "lon": 5.756,
+      "videoId": "t_-vdNA4HDU",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Grand Ballon",
+      "lat": 48.1056,
+      "lon": 6.2154,
+      "videoId": "6nQ5HzM-kql",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Sickert",
+      "lat": 48.1832,
+      "lon": 5.9238,
+      "videoId": "oOjPGyFHD-4",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Lac de la Lauch",
+      "lat": 48.222,
+      "lon": 6.445,
+      "videoId": "j13fBUDHw-o",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Gueberschwihr",
+      "lat": 48.3927,
+      "lon": 6.1359,
+      "videoId": "Biqysl2lp6k",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Thann",
+      "lat": 48.5323,
+      "lon": 6.0299,
+      "videoId": "HUunmkrxk-8",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Breifist",
+      "lat": 48.0591,
+      "lon": 6.3655,
+      "videoId": "lv57qubvBgg",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Schrankenfels",
+      "lat": 47.9427,
+      "lon": 6.127,
+      "videoId": "mnH06a921o0",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Mosch",
+      "lat": 48.3461,
+      "lon": 6.2507,
+      "videoId": "8-pyu5U6F5c",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Mitzach",
+      "lat": 47.9737,
+      "lon": 6.2949,
+      "videoId": "SHvZbnjRFe4",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Semur-en-Auxois",
+      "lat": 47.7332,
+      "lon": 3.9539,
+      "videoId": "hxEH9KQvJRQ",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Barbirey-sur-Ouche",
+      "lat": 47.4539,
+      "lon": 4.3161,
+      "videoId": "Sg88ZVo2014",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Guebwiller",
+      "lat": 48.2297,
+      "lon": 6.1005,
+      "videoId": "jKR1yV9AV6I",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Perthes",
+      "lat": 48.9202,
+      "lon": 4.1747,
+      "videoId": "n-PuIjtKJlc",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Amiens",
+      "lat": 49.9831,
+      "lon": 2.5493,
+      "videoId": "Wft4DVJx-u0",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Picquigny",
+      "lat": 50.1771,
+      "lon": 2.2401,
+      "videoId": "ncnOW3aneiw",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Jumièges",
+      "lat": 49.6417,
+      "lon": 1.1888,
+      "videoId": "NzdYN32Zl90",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Vauville",
+      "lat": 49.9149,
+      "lon": -0.8182,
+      "videoId": "0nXtcPOOXMg",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Le Platé",
+      "lat": 49.7613,
+      "lon": -0.8279,
+      "videoId": "2P-z6e7vI5M",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Hattainville",
+      "lat": 49.4555,
+      "lon": -0.6663,
+      "videoId": "qWBQTyMtkL8",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Beg Ar Vilin",
+      "lat": 49.0444,
+      "lon": -2.2211,
+      "videoId": "CvRY3njWwsk",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Le Gouffre",
+      "lat": 49.2073,
+      "lon": -2.1946,
+      "videoId": "xzGkfZAKvG8",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Les Moitiés d'Allone",
+      "lat": 49.6262,
+      "lon": -0.6044,
+      "videoId": "SpLXAaPgEfY",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Bricquebec",
+      "lat": 49.6883,
+      "lon": -0.7104,
+      "videoId": "JUqRy6df7XI",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Flamanville",
+      "lat": 49.6029,
+      "lon": -0.7723,
+      "videoId": "1eliE2RcDek",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Rocheville",
+      "lat": 49.7736,
+      "lon": -0.5779,
+      "videoId": "ZI2SwWxqork",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Cherrueix",
+      "lat": 48.9125,
+      "lon": -0.9931,
+      "videoId": "I9GtvJWjGVk",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Pointe du Grouin",
+      "lat": 49.2306,
+      "lon": -1.85,
+      "videoId": "BHd-RPsG9jY",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Saint-Malo",
+      "lat": 49.1685,
+      "lon": -1.9119,
+      "videoId": "zka9UrCICBI",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Pierres Pouquelées",
+      "lat": 49.8357,
+      "lon": -0.6928,
+      "videoId": "WLnP5cnx2Rs",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Hirel",
+      "lat": 49.0133,
+      "lon": -0.8253,
+      "videoId": "C2ILyLeImvo",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Mont Dol",
+      "lat": 48.8892,
+      "lon": -0.6839,
+      "videoId": "2Qs0eHpjCoo",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Plougrescant",
+      "lat": 49.1219,
+      "lon": -2.0885,
+      "videoId": "_z5qemTtF0Q",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Trébeurden",
+      "lat": 48.9125,
+      "lon": -2.1239,
+      "videoId": "cTi8RAbAQPs",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Pors Scaff",
+      "lat": 49.1219,
+      "lon": -2.3359,
+      "videoId": "t7W2YeLM_OM",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Le Gouffre",
+      "lat": 49.2616,
+      "lon": -2.0267,
+      "videoId": "xzGkfZAKvG8",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Beg Ar Vilin",
+      "lat": 48.9978,
+      "lon": -2.0002,
+      "videoId": "CvRY3njWwsk",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Port Blanc",
+      "lat": 49.0288,
+      "lon": -1.7882,
+      "videoId": "n_rWcIJ4MMw",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Saulges",
+      "lat": 48.2508,
+      "lon": 0.1827,
+      "videoId": "bokCO7OMnac",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Avoise",
+      "lat": 48.046,
+      "lon": 0.4159,
+      "videoId": "v0f90P4AFuc",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Wurzelstein",
+      "lat": 48.478,
+      "lon": 6.127,
+      "videoId": "htk0ctGsCNQ",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Schnepfenriedkopf",
+      "lat": 48.3694,
+      "lon": 6.2772,
+      "videoId": "Kzp1JgTqiqg",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Markstein",
+      "lat": 48.0823,
+      "lon": 6.2595,
+      "videoId": "dJFGQGBVhOs",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Wesserling",
+      "lat": 48.0125,
+      "lon": 6.0033,
+      "videoId": "tFvgx67QM3Y",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Hirtzensteinweg",
+      "lat": 48.1832,
+      "lon": 5.809,
+      "videoId": "_Jihi7xlfto",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Plaine de Rouffach",
+      "lat": 48.0668,
+      "lon": 6.1624,
+      "videoId": "AiXC92-3E3Q",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Lus-la-Croix-Haute",
+      "lat": 44.9558,
+      "lon": 5.1376,
+      "videoId": "av7P03vaY60",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Le Buëch",
+      "lat": 44.8006,
+      "lon": 5.7383,
+      "videoId": "WTiy3BcvZss",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Forcalquier",
+      "lat": 44.2484,
+      "lon": 5.3231,
+      "videoId": "MhIeKESrp9k",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Le Drac",
+      "lat": 44.8394,
+      "lon": 5.5086,
+      "videoId": "zx8eUWcB1II",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Chabottes",
+      "lat": 44.7774,
+      "lon": 5.597,
+      "videoId": "bCvxJF_kLTk",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Le Diamant",
+      "lat": 44.6455,
+      "lon": 5.5882,
+      "videoId": "QUKdf8zpQ-s",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Camping",
+      "lat": 44.9055,
+      "lon": 5.6243,
+      "videoId": "eO3A7KNOKv4",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Libouze",
+      "lat": 44.8969,
+      "lon": 5.8381,
+      "videoId": "CU94iBJQ00Y",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Les Coches",
+      "lat": 45.0249,
+      "lon": 5.4883,
+      "videoId": "dIcpC926ReQ",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Mas du Plantier",
+      "lat": 44.4446,
+      "lon": 5.3231,
+      "videoId": "hKN51dWZ_4A",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Pointe Grenier",
+      "lat": 43.3033,
+      "lon": 5.1553,
+      "videoId": "YECGbfjkNEs",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Le Castellet",
+      "lat": 43.3352,
+      "lon": 5.4689,
+      "videoId": "fxsScbbvr8E",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Roussillon",
+      "lat": 44.0862,
+      "lon": 5.0122,
+      "videoId": "TYTYbuSaMj0",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Ménerbes",
+      "lat": 43.8643,
+      "lon": 4.9344,
+      "videoId": "ZdzLpUz0UtQ",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Pont Julien",
+      "lat": 43.8985,
+      "lon": 4.8178,
+      "videoId": "I1E56SpIjxg",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Aiguèze",
+      "lat": 44.4515,
+      "lon": 4.3867,
+      "videoId": "G1UWuoWyzxY",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Trois Clochers",
+      "lat": 44.3894,
+      "lon": 4.2012,
+      "videoId": "PbZp8_dWYB0",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Meyras",
+      "lat": 44.2188,
+      "lon": 4.3867,
+      "videoId": "VQ1cGhbgGj8",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Barutel",
+      "lat": 44.8546,
+      "lon": 3.8954,
+      "videoId": "zk9eZL-5Jw0",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Jaujac",
+      "lat": 44.5291,
+      "lon": 4.2189,
+      "videoId": "70wOgnYs9sY",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Fabras",
+      "lat": 44.5369,
+      "lon": 4.3867,
+      "videoId": "dVq-3ZJk5_0",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Pont du Diable",
+      "lat": 44.7453,
+      "lon": 4.0199,
+      "videoId": "zvZPYOkz-qU",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Chirols",
+      "lat": 44.3735,
+      "lon": 4.4182,
+      "videoId": "NRKBKrA84cE",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Balazuc",
+      "lat": 44.2351,
+      "lon": 4.5593,
+      "videoId": "_---N_ViF_s",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Le Pont",
+      "lat": 44.3196,
+      "lon": 4.3426,
+      "videoId": "qF9Mi37LUEs",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Triols",
+      "lat": 45.6053,
+      "lon": 3.7875,
+      "videoId": "brw1vRRDiWE",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Uff Rain",
+      "lat": 48.1289,
+      "lon": 6.3302,
+      "videoId": "YjkNt_O60wg",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Orschwihr",
+      "lat": 48.4159,
+      "lon": 5.968,
+      "videoId": "EcCsigxTss8",
+      "aVerifier": 0
+    },
+    {
+      "titre": "KB",
+      "lat": 48.1289,
+      "lon": 6.021,
+      "videoId": "CUlXmQUFPkU",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Voegtlinshoffen",
+      "lat": 48.3073,
+      "lon": 5.9503,
+      "videoId": "Z2SczouXUrK",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Orbey",
+      "lat": 48.5246,
+      "lon": 6.2949,
+      "videoId": "o-UAPbMHH44",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Roussillon",
+      "lat": 43.9705,
+      "lon": 4.7313,
+      "videoId": "TYTYbuSaMj0",
+      "aVerifier": 0
+    },
+    {
+      "titre": "Pont Julien",
+      "lat": 44.0094,
+      "lon": 4.9344,
+      "videoId": "I1E56SpIjxg",
+      "aVerifier": 0
+    },
+    {
+      "titre": " Menerbes",
+      "lat": 44.1204,
+      "lon": 4.8178,
+      "videoId": "3xZo3CTTtTU",
+      "aVerifier": 0
+    }
+  ]
+}
