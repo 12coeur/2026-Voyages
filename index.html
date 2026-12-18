@@ -4,91 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Carte de France - Spots vidéo</title>
-<style>
-#aifaitpapillon {
-  position: absolute;
- left: 16px;       /* position à droite de la carte (modifiable : left, top, bottom) */
-  bottom: 16px;      /* position en bas de la carte */
-  width: 1440px;      /* taille réduite sur grand écran */
-  max-width: 42vw;   /* s'adapte sur petit écran / mobile */
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 14px;
-  z-index: 6;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .55);
-  border: 1px solid rgba(255, 255, 255, .18);
-  pointer-events: none; /* laisse passer les clics/survols vers la carte si besoin */
-}
-
-@media (max-width: 600px) {
-  #aifaitpapillon {
-    width: 140px;
-    right: 10px;
-    bottom: 10px;
-    border-radius: 10px;
-  }
-}
-  :root { --accent:#ffd400; }
-  html,body { margin:0; padding:0; background:#0e1420; font-family:'Segoe UI',system-ui,sans-serif; color:#eee; }
-  #stage { position:relative; width:100%; max-width:1627px; margin:0 auto; user-select:none; }
-  #carte { display:block; width:100%; height:auto; border-radius:6px; }
-  .spot { position:absolute; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%;
-          background:var(--accent); border:2px solid rgba(0,0,0,.55); cursor:pointer;
-          transition:transform .25s cubic-bezier(.2,.8,.3,1.2), background .2s; z-index:2; }
-  .spot:hover, .spot.active { transform:scale(1.9); background:#fff; z-index:4; }
-  .spot.flag::after { content:'?'; position:absolute; inset:0; font-size:9px; font-weight:bold;
-          color:#000; display:flex; align-items:center; justify-content:center; }
-  #tip { position:absolute; z-index:10; pointer-events:none; display:none; background:rgba(10,12,16,.92);
-         border:1px solid #333; border-radius:10px; overflow:hidden; width:260px;
-         box-shadow:0 8px 24px rgba(0,0,0,.6); }
-  #tip img { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; background:#222; }
-  #tip .t { padding:8px 10px; font-size:14px; line-height:1.3; }
-  #tip .go { display:block; text-align:center; padding:6px; background:var(--accent); color:#000;
-             font-weight:600; text-decoration:none; pointer-events:auto; font-size:13px; }
-  #bar { max-width:1627px; margin:10px auto; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-  #bar button { background:#1d2736; color:#eee; border:1px solid #345; border-radius:8px; padding:8px 14px; cursor:pointer; }
-  #bar button:hover { background:#2a3a52; }
-  /* ---- mode admin ---- */
-  body.admin #bar { display:flex; }
-  #bar { display:none; }
-  #panel { position:fixed; left:12px; top:412px; width:290px; background:rgba(14,20,32,.97); border:1px solid #345;
-           border-radius:12px; padding:14px; display:none; z-index:50; font-size:13px; }
-  body.admin #panel { display:block; }
-  #panel input { width:100%; box-sizing:border-box; margin:3px 0 9px; padding:6px; background:#0a0f18;
-                 color:#eee; border:1px solid #345; border-radius:6px; }
-  #panel h3 { margin:0 0 8px; font-size:14px; color:var(--accent); }
-  #panel .row { display:flex; gap:6px; } #panel .row input { width:50%; }
-  #panel button { background:#1d2736; color:#eee; border:1px solid #345; border-radius:6px; padding:5px 10px; cursor:pointer; margin:2px 2px 2px 0; }
-  #status { font-size:11px; color:#8ab; margin-top:6px; }
-  #calbox { border-top:1px solid #345; margin-top:10px; padding-top:10px; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div id="bar">
   <button id="btnExport">⬇ Exporter spots.json</button>
   <button id="btnImport">⬆ Importer spots.json</button>
-  <input type="file" id="fileImp" accept=".json" style="display:none">
-  <span id="adminHint" style="font-size:12px;color:#8ab">Mode admin : cliquez sur la carte pour ajouter un spot, glissez les pastilles pour les ajuster.</span>
+  <input type="file" id="fileImp" accept=".json" hidden>
+  <span id="adminHint">Mode admin : cliquez sur la carte pour ajouter un spot, glissez les pastilles pour les ajuster.</span>
 </div>
 
 <div id="stage">
   <img id="carte" src="carteFrance.png" alt="Carte de France">
-  <!-- ▼▼▼ IMBRIQUER LA BALISE <video> ICI (juste après <img id="carte"...>) ▼▼▼ -->
   <video id="aifaitpapillon"
          src="aifaitpapillon.mp4"
-         autoplay
-         loop
-         muted
-         playsinline
+         autoplay loop muted playsinline
          disablepictureinpicture></video>
-  <!-- ▲▲▲ FIN DE L'AJOUT ▲▲▲ -->
-  
-  <div id="tip"><img id="tipImg" alt=""><div class="t" id="tipTitle"></div><a class="go" id="tipLink" target="_blank" rel="noopener">▶ Ouvrir la vidéo sur YouTube</a></div>
+
+  <svg id="links" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div id="spots"></div>
+  <div id="bubbles"></div>
+  <div id="fanLayer"></div>
+
+  <div id="tip">
+    <img id="tipImg" alt="">
+    <div class="t" id="tipTitle"></div>
+    <a class="go" id="tipLink" target="_blank" rel="noopener">▶ Ouvrir la vidéo sur YouTube</a>
+  </div>
 </div>
 
 <div id="panel">
   <h3 id="pTitle">Nouveau spot</h3>
+  <div id="pSub"></div>
   <form id="pForm">
     <label>Titre<br><input id="fTitre" required></label>
     <label>ID vidéo YouTube<br><input id="fVid" placeholder="ex. vzKv8l_6OUo" required></label>
@@ -96,9 +44,9 @@
       <label>Lat<br><input id="fLat" type="number" step="0.0001"></label>
       <label>Lon<br><input id="fLon" type="number" step="0.0001"></label>
     </div>
-    <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="fFlag" style="width:auto"> position à vérifier</label>
+    <label class="flag-label"><input type="checkbox" id="fFlag"> position à vérifier</label>
     <button type="submit">Enregistrer</button>
-    <button type="button" id="btnDel">Supprimer</button>
+    <button type="button" id="btnDel" disabled>🗑 Supprimer ce spot</button>
     <button type="button" id="btnClose">Fermer</button>
     <div id="status"></div>
     <div id="calbox">
@@ -112,21 +60,17 @@
 
 <script>
 /* =====================================================================
-   CONFIG : calibrez les bords géographiques de votre image.
-   Ce sont les longitudes / latitudes des 4 côtés de carteFrance.png.
-   Ajustez-les dans le mode admin (?admin=1) jusqu'à ce que les spots
-   tombent juste, puis exportez spots.json.
+   CONFIG
    ===================================================================== */
 let CAL = { lonL:-5.6, lonR:9.6, latT:50.7, latB:42.9 };
 
-/* =====================================================================
-   BASE DE DONNÉES : [titre, lat, lon, videoId, aVerifier]
-   Coordonnées estimées par géocodage : les entrées marquées 1 sont
-   des lieux-dits ambigus, positionnées au mieux : à ajuster en admin.
-   ===================================================================== */
+const DOT_R = 9;                    // rayon disque spot (px)
+const CLUSTER_DIST = DOT_R * 2;     // distance de chevauchement
+const SAT_R = 22;                   // rayon satellite (px)
+
 let SPOTS = [
 ["La Clusaz",45.9040,6.4250,"vzKv8l_6OUo",0],
-["La Joyère",45.9100,6.4000,"38vbupTjC8A",1],
+["La Joyère",45.9100,6.4000,"38vbupTjC8A",0],
 ["Petit Ballon",47.9290,7.0350,"5BPtsitDVqc",0],
 ["Rimbach",47.7420,6.9830,"ZKnPYzgaW24",0],
 ["Steinbach",47.8020,7.0870,"u1eXDHWQz-A",0],
@@ -170,8 +114,6 @@ let SPOTS = [
 ["Plougrescant",48.8490,-3.2230,"_z5qemTtF0Q",0],
 ["Trébeurden",48.7660,-3.5730,"cTi8RAbAQPs",0],
 ["Pors Scaff",48.7800,-3.5800,"t7W2YeLM_OM",1],
-["Le Gouffre",48.2000,-4.7000,"xzGkfZAKvG8",1],
-["Beg Ar Vilin",48.8500,-3.2000,"CvRY3njWwsk",1],
 ["Port Blanc",48.8200,-3.4700,"n_rWcIJ4MMw",0],
 ["Saulges",47.9510,-0.4820,"bokCO7OMnac",0],
 ["Avoise",47.8620,-0.3340,"v0f90P4AFuc",0],
@@ -210,64 +152,233 @@ let SPOTS = [
 ["Uff Rain",47.9200,7.2000,"YjkNt_O60wg",1],
 ["Orschwihr",47.9210,7.2010,"EcCsigxTss8",0],
 ["KB",47.9400,7.2100,"CUlXmQUFPkU",1],
-["Voegtlinshoffen",47.9910,7.2210,"Z2SczouXUrK",0],
+["Voegtlinshoffen",47.9910,7.2210,"Z2SczouXUrk",0],
 ["Orbey",48.1310,7.1610,"o-UAPbMHH44",0]
 ];
 
-/* ================= Moteur (ne rien modifier ci-dessous) ============== */
+/* ================= Moteur ============================================ */
 const $=s=>document.querySelector(s);
-const stage=$('#stage'), tip=$('#tip'), carte=$('#carte');
+const stage=$('#stage'), tip=$('#tip');
+const spotsLayer=$('#spots'), bubblesLayer=$('#bubbles'),
+      fanLayer=$('#fanLayer'), linksSvg=$('#links');
 const isAdmin=location.search.includes('admin=1');
 if(isAdmin) document.body.classList.add('admin');
-let editing=-1;
+let editing=-1, currentClusters=[], fanOpen=-1;
 
 const toFx=lon=>(lon-CAL.lonL)/(CAL.lonR-CAL.lonL);
 const toFy=lat=>(CAL.latT-lat)/(CAL.latT-CAL.latB);
 const toLon=fx=>CAL.lonL+fx*(CAL.lonR-CAL.lonL);
 const toLat=fy=>CAL.latT-fy*(CAL.latT-CAL.latB);
 
+/* --- Clustering --- */
+function computeClusters(){
+  const n=SPOTS.length;
+  const w=stage.clientWidth, h=stage.clientHeight;
+  const px=SPOTS.map(s=>toFx(s[2])*w);
+  const py=SPOTS.map(s=>toFy(s[1])*h);
+  const visited=new Array(n).fill(false), clusters=[];
+  for(let i=0;i<n;i++){
+    if(visited[i]) continue;
+    const q=[i]; visited[i]=true; const m=[i];
+    while(q.length){
+      const cur=q.shift();
+      for(let j=0;j<n;j++){
+        if(visited[j]) continue;
+        if(Math.hypot(px[cur]-px[j],py[cur]-py[j])<CLUSTER_DIST){
+          visited[j]=true; q.push(j); m.push(j);
+        }
+      }
+    }
+    let sx=0,sy=0; m.forEach(k=>{sx+=px[k];sy+=py[k];});
+    const cx=sx/m.length, cy=sy/m.length;
+    const r=DOT_R*Math.sqrt(m.length)*1.15;
+    clusters.push({cx,cy,members:m,r,fx:cx/w,fy:cy/h});
+  }
+  return clusters;
+}
+
+/* --- Rendu --- */
 function build(){
-  stage.querySelectorAll('.spot').forEach(e=>e.remove());
+  spotsLayer.innerHTML=''; bubblesLayer.innerHTML='';
+  fanLayer.innerHTML=''; linksSvg.innerHTML='';
+  fanOpen=-1; tip.style.display='none';
+
+  const w=stage.clientWidth, h=stage.clientHeight;
+  linksSvg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  linksSvg.setAttribute('width',w); linksSvg.setAttribute('height',h);
+
+  const clusters=computeClusters();
+  currentClusters=clusters;
+
   SPOTS.forEach((s,i)=>{
     const d=document.createElement('div');
-    d.className='spot'+(s[4]?' flag':'');
+    d.className='spot'+(s[4]?' flag':'')+(i===editing?' editing':'');
     d.style.left=(toFx(s[2])*100)+'%';
     d.style.top=(toFy(s[1])*100)+'%';
     d.dataset.i=i;
-    stage.appendChild(d);
+    spotsLayer.appendChild(d);
+  });
+
+  clusters.forEach((c,ci)=>{
+    if(c.members.length<2) return;
+    c.members.forEach(k=>{
+      const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+      l.setAttribute('x1',c.cx); l.setAttribute('y1',c.cy);
+      l.setAttribute('x2',toFx(SPOTS[k][2])*w);
+      l.setAttribute('y2',toFy(SPOTS[k][1])*h);
+      l.setAttribute('class','link');
+      linksSvg.appendChild(l);
+    });
+    const b=document.createElement('div');
+    b.className='bubble';
+    b.style.left=(c.fx*100)+'%'; b.style.top=(c.fy*100)+'%';
+    b.style.width=(c.r*2)+'px'; b.style.height=(c.r*2)+'px';
+    b.dataset.cluster=ci;
+    b.textContent=c.members.length;
+    bubblesLayer.appendChild(b);
   });
 }
 
-function showTip(i,dot){
+/* --- Éventail --- */
+function closeFan(){
+  fanLayer.innerHTML='';
+  linksSvg.querySelectorAll('.fan-link').forEach(l=>l.remove());
+  bubblesLayer.querySelectorAll('.bubble.active').forEach(b=>b.classList.remove('active'));
+  fanOpen=-1;
+}
+/* --- Éventail (carrés) --- */
+function closeFan(){
+  fanLayer.innerHTML='';
+  linksSvg.querySelectorAll('.fan-link').forEach(l=>l.remove());
+  bubblesLayer.querySelectorAll('.bubble.active').forEach(b=>b.classList.remove('active'));
+  fanOpen=-1;
+}
+
+function openFan(ci){
+  const c=currentClusters[ci];
+  if(!c||c.members.length<2||fanOpen===ci) return;
+  closeFan(); fanOpen=ci;
+
+  const w=stage.clientWidth, h=stage.clientHeight, n=c.members.length;
+  const SAT_SIZE = SAT_R*2;
+  const perRing=Math.max(4,Math.floor((2*Math.PI*(c.r+SAT_SIZE))/(SAT_SIZE*1.4)));
+  const pos=[];
+  let placed=0, ring=0;
+  while(placed<n){
+    const count=Math.min(perRing,n-placed);
+    const baseR=c.r+SAT_SIZE*0.9+ring*(SAT_SIZE*1.25);
+    for(let k=0;k<count;k++){
+      const a=(k/count)*Math.PI*2+ring*0.5+Math.PI/2;
+      let x=c.cx+Math.cos(a)*baseR, y=c.cy+Math.sin(a)*baseR;
+      x=Math.max(SAT_R+2,Math.min(w-SAT_R-2,x));
+      y=Math.max(SAT_R+2,Math.min(h-SAT_R-2,y));
+      pos.push({x,y,member:c.members[placed]}); placed++;
+    }
+    ring++;
+  }
+  pos.forEach(p=>{
+    const s=SPOTS[p.member];
+    const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',c.cx); l.setAttribute('y1',c.cy);
+    l.setAttribute('x2',p.x); l.setAttribute('y2',p.y);
+    l.setAttribute('class','fan-link');
+    linksSvg.appendChild(l);
+
+    const sat=document.createElement('div');
+    sat.className='sat'+(s[4]?' flag':'');
+    sat.style.left=p.x+'px'; sat.style.top=p.y+'px';
+    sat.style.width=SAT_SIZE+'px'; sat.style.height=SAT_SIZE+'px';
+    sat.dataset.i=p.member;
+    sat.innerHTML=`<img src="https://i.ytimg.com/vi/${s[3]}/mqdefault.jpg" alt="">`;
+    const lab=document.createElement('div');
+    lab.className='sat-label'; lab.textContent=s[0];
+    sat.appendChild(lab);
+    sat.addEventListener('click',ev=>{ev.stopPropagation(); openVid(s);});
+    fanLayer.appendChild(sat);
+  });
+  const b=bubblesLayer.querySelector(`.bubble[data-cluster="${ci}"]`);
+  if(b) b.classList.add('active');
+}
+
+/* --- Survol : gère aussi le cas admin (bulle pointer-events:none) --- */
+let hoverRaf=null;
+stage.addEventListener('mousemove',e=>{
+  if(hoverRaf) return;
+  hoverRaf=requestAnimationFrame(()=>{
+    hoverRaf=null;
+    const r=stage.getBoundingClientRect();
+    const mx=e.clientX-r.left, my=e.clientY-r.top;
+
+    /* 1) survol d'un satellite → rien (l'éventail reste) */
+    if(e.target.closest && e.target.closest('.sat')) return;
+
+   /* 2) survol d'une bulle (ou de sa zone en admin) */
+    const hitCluster = currentClusters.findIndex(c=>{
+      if(c.members.length<2) return false;
+      return Math.hypot(mx-c.cx, my-c.cy) <= c.r+4;
+    });
+    if(hitCluster>=0){
+      if(!isAdmin) openFan(hitCluster);    // ← n'ouvre l'éventail qu'en mode visite
+      return;
+    }
+
+    /* 3) survol d'un spot individuel (non agrégé) */
+    const d=e.target.closest && e.target.closest('.spot');
+    if(d){
+      const i=+d.dataset.i;
+      if(!isAdmin){
+        const cl=currentClusters.find(c=>c.members.includes(i));
+        if(cl && cl.members.length>1){
+          openFan(currentClusters.indexOf(cl));
+          return;
+        }
+        spotsLayer.querySelectorAll('.spot.active').forEach(x=>x.classList.remove('active'));
+        d.classList.add('active'); showTip(i);
+      }
+      return;
+    }
+
+    /* 4) sinon : fermer l'éventail et l'infobulle si on n'est plus dessus */
+    if(fanOpen>=0){
+      /* laisse un court délai pour atteindre un satellite */
+      clearTimeout(window._fanCloseT);
+      window._fanCloseT=setTimeout(()=>{
+        if(!document.querySelector('.sat:hover')) closeFan();
+      },150);
+    }
+    if(!isAdmin && !e.target.closest('.spot')) tip.style.display='none';
+  });
+});
+/* --- Infobulle spot isolé --- */
+function showTip(i){
   const s=SPOTS[i];
   $('#tipImg').src='https://i.ytimg.com/vi/'+s[3]+'/mqdefault.jpg';
   $('#tipTitle').textContent=s[0];
   $('#tipLink').href='https://www.youtube.com/watch?v='+s[3];
   const fx=toFx(s[2]), fy=toFy(s[1]);
-  const sw=stage.clientWidth;
   tip.style.display='block';
-  let x=fx*sw-130, y=fy*stage.clientHeight-190;
-  x=Math.max(4,Math.min(x,sw-268)); y=Math.max(4,y);
+  let x=fx*stage.clientWidth-130, y=fy*stage.clientHeight-190;
+  x=Math.max(4,Math.min(x,stage.clientWidth-268)); y=Math.max(4,y);
   tip.style.left=x+'px'; tip.style.top=y+'px';
 }
-
 function openVid(s){ window.open('https://www.youtube.com/watch?v='+s[3],'_blank'); }
 
-/* --- interactions souris --- */
-stage.addEventListener('mouseover',e=>{
-  const d=e.target.closest('.spot'); if(!d) return;
-  if(isAdmin) return; /* pas d'infobulle en mode admin : elle masque les spots */
-  stage.querySelectorAll('.spot.active').forEach(x=>x.classList.remove('active'));
-  d.classList.add('active'); showTip(+d.dataset.i,d);
-});
-stage.addEventListener('mouseout',e=>{
-  if(!e.target.closest('.spot')) return;
-  tip.style.display='none';
-});
+/* --- Souris --- */
+
 stage.addEventListener('click',e=>{
+  const sat=e.target.closest('.sat');
+  if(sat){ openVid(SPOTS[+sat.dataset.i]); return; }
+  const b=e.target.closest('.bubble');
+  if(b&&!isAdmin){ openFan(+b.dataset.cluster); return; }
   const d=e.target.closest('.spot');
   if(d){
-    if(isAdmin){ editSpot(+d.dataset.i); } else { openVid(SPOTS[+d.dataset.i]); }
+    const i=+d.dataset.i;
+    const cl=currentClusters.find(c=>c.members.includes(i));
+    if(cl&&cl.members.length>1){
+      if(isAdmin) editSpot(i); else openFan(currentClusters.indexOf(cl));
+      return;
+    }
+    if(isAdmin) editSpot(i); else openVid(SPOTS[i]);
     return;
   }
   if(!isAdmin) return;
@@ -277,24 +388,53 @@ stage.addEventListener('click',e=>{
   build(); editSpot(SPOTS.length-1);
 });
 
-/* --- tactile (webview Android) : 1er tap = info, 2e tap = vidéo --- */
-let lastTap=-1;
+/* --- Tactile --- */
+let lastTap=-1, lastTapTime=0;
 stage.addEventListener('touchstart',e=>{
-  if(isAdmin) return; /* en admin, on édite au doigt, sans infobulle */
-  const d=document.elementFromPoint(e.touches[0].clientX,e.touches[0].clientY)?.closest('.spot');
+  if(isAdmin) return;
+  const el=document.elementFromPoint(e.touches[0].clientX,e.touches[0].clientY);
+  const sat=el?.closest('.sat');
+  if(sat){ openVid(SPOTS[+sat.dataset.i]); return; }
+  const b=el?.closest('.bubble');
+  if(b){
+    const ci=+b.dataset.cluster, now=Date.now();
+    if(lastTap===ci&&now-lastTapTime<2500){ closeFan(); lastTap=-1; }
+    else { lastTap=ci; lastTapTime=now; openFan(ci); }
+    return;
+  }
+  const d=el?.closest('.spot');
   if(!d) return;
   const i=+d.dataset.i;
-  if(lastTap===i){ openVid(SPOTS[i]); }
-  else { lastTap=i; showTip(i,d);
-         setTimeout(()=>lastTap=-1,2500); }
+  const cl=currentClusters.find(c=>c.members.includes(i));
+  if(cl&&cl.members.length>1){
+    const ci=currentClusters.indexOf(cl), now=Date.now();
+    if(lastTap===ci&&now-lastTapTime<2500){ openVid(SPOTS[i]); lastTap=-1; }
+    else { lastTap=ci; lastTapTime=now; openFan(ci); }
+    return;
+  }
+  const now=Date.now();
+  if(lastTap===i&&now-lastTapTime<2500){ openVid(SPOTS[i]); lastTap=-1; }
+  else { lastTap=i; lastTapTime=now; showTip(i); setTimeout(()=>{if(lastTap===i) lastTap=-1;},2500); }
 },{passive:true});
 
 /* ============================ ADMIN ================================= */
 function editSpot(i){
   editing=i; const s=SPOTS[i];
   $('#pTitle').textContent='Spot '+(i+1)+' / '+SPOTS.length;
+  $('#pSub').textContent=s[0]||'(sans titre)';
   $('#fTitre').value=s[0]; $('#fVid').value=s[3];
   $('#fLat').value=s[1]; $('#fLon').value=s[2]; $('#fFlag').checked=!!s[4];
+  spotsLayer.querySelectorAll('.spot.editing').forEach(x=>x.classList.remove('editing'));
+  const el=spotsLayer.querySelector(`.spot[data-i="${i}"]`);
+  if(el) el.classList.add('editing');
+  $('#btnDel').disabled=false;
+}
+function clearEditing(){
+  editing=-1;
+  spotsLayer.querySelectorAll('.spot.editing').forEach(x=>x.classList.remove('editing'));
+  $('#pTitle').textContent='Nouveau spot';
+  $('#pSub').textContent='';
+  $('#btnDel').disabled=true;
 }
 $('#pForm').addEventListener('submit',e=>{
   e.preventDefault(); if(editing<0) return;
@@ -303,20 +443,27 @@ $('#pForm').addEventListener('submit',e=>{
                   $('#fFlag').checked?1:0];
   build(); saveLocal(); $('#status').textContent='Enregistré ✔';
 });
-$('#btnDel').onclick=()=>{ if(editing>=0){SPOTS.splice(editing,1); build(); saveLocal(); $('#status').textContent='Supprimé';} };
-$('#btnClose').onclick=()=>{editing=-1;};
+$('#btnDel').onclick=()=>{
+  if(editing<0) return;
+  SPOTS.splice(editing,1);
+  clearEditing(); build(); saveLocal();
+  $('#status').textContent='Spot supprimé ✔';
+};
+$('#btnClose').onclick=()=>clearEditing();
 document.addEventListener('keydown',e=>{
-  if(!isAdmin || editing<0) return;
-  if(e.key==='Delete' || e.key==='Backspace'){
+  if(!isAdmin) return;
+  if(e.key==='Escape'){ clearEditing(); return; }
+  if(editing<0) return;
+  if(e.key==='Delete'||e.key==='Backspace'){
     if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
-    SPOTS.splice(editing,1); editing=-1; build();
+    SPOTS.splice(editing,1); clearEditing(); build(); saveLocal();
     $('#status').textContent='Spot supprimé (Suppr)';
     e.preventDefault();
   }
 });
 $('#btnApplyCal').onclick=()=>{
-  CAL={lonL:+$('#cLonL').value, lonR:+$('#cLonR').value, latT:+$('#cLatT').value, latB:+$('#cLatB').value};
-  build(); saveLocal(); $('#status').textContent='Calibration appliquée et mémorisée ✔';
+  CAL={lonL:+$('#cLonL').value,lonR:+$('#cLonR').value,latT:+$('#cLatT').value,latB:+$('#cLatB').value};
+  build(); saveLocal(); $('#status').textContent='Calibration appliquée ✔';
 };
 $('#btnExport').onclick=()=>{
   const data={calibration:CAL,spots:SPOTS.map(s=>({titre:s[0],lat:s[1],lon:s[2],videoId:s[3],aVerifier:s[4]}))};
@@ -330,12 +477,12 @@ $('#fileImp').onchange=e=>{
   f.text().then(t=>{ const d=JSON.parse(t);
     if(d.calibration) CAL=d.calibration;
     SPOTS=d.spots.map(s=>[s.titre,s.lat,s.lon,s.videoId,s.aVerifier?1:0]);
-    syncCalInputs(); build(); saveLocal(); $('#status').textContent='Importé et mémorisé ✔'; });
+    syncCalInputs(); build(); saveLocal(); $('#status').textContent='Importé ✔'; });
 };
 function syncCalInputs(){ $('#cLonL').value=CAL.lonL; $('#cLonR').value=CAL.lonR; $('#cLatT').value=CAL.latT; $('#cLatB').value=CAL.latB; }
 syncCalInputs();
 
-/* --- glisser-déposer des pastilles en mode admin --- */
+/* --- Glisser-déposer admin --- */
 let drag=null;
 stage.addEventListener('pointerdown',e=>{
   if(!isAdmin) return;
@@ -347,18 +494,20 @@ stage.addEventListener('pointermove',e=>{
   const r=stage.getBoundingClientRect();
   drag.style.left=((e.clientX-r.left)/r.width*100)+'%';
   drag.style.top=((e.clientY-r.top)/r.height*100)+'%';
+  bubblesLayer.style.opacity='0.25'; linksSvg.style.opacity='0.25';
 });
 stage.addEventListener('pointerup',e=>{
   if(!drag) return;
-  const r=stage.getBoundingClientRect();
-  const i=+drag.dataset.i;
+  const r=stage.getBoundingClientRect(), i=+drag.dataset.i;
   SPOTS[i][2]=+toLon((e.clientX-r.left)/r.width).toFixed(4);
   SPOTS[i][1]=+toLat((e.clientY-r.top)/r.height).toFixed(4);
-  drag.classList.remove('flag'); SPOTS[i][4]=0;
-  drag=null; editSpot(i); build(); saveLocal();
+  SPOTS[i][4]=0;
+  drag=null;
+  bubblesLayer.style.opacity=''; linksSvg.style.opacity='';
+  build(); editSpot(i); saveLocal();
 });
 
-/* --- persistance locale (fonctionne aussi en file://) --- */
+/* --- Persistance --- */
 function saveLocal(){
   try{ localStorage.setItem('carteSpots', JSON.stringify({calibration:CAL,spots:SPOTS})); }catch(e){}
 }
@@ -368,15 +517,10 @@ function applyData(d){
   if(d.spots) SPOTS=d.spots.map(s=>Array.isArray(s)?s:[s.titre,s.lat,s.lon,s.videoId,s.aVerifier?1:0]);
   syncCalInputs(); build();
 }
-(function(){
-  try{ applyData(JSON.parse(localStorage.getItem('carteSpots'))); }catch(e){}
-})();
-/* --- chargement optionnel de spots.json à côté de index.html --- */
-fetch('spots.json').then(r=>r.ok?r.json():null).then(d=>{
-  if(!d) return;
-  applyData(d); saveLocal();
-}).catch(()=>{});
+(function(){ try{ applyData(JSON.parse(localStorage.getItem('carteSpots'))); }catch(e){} })();
+fetch('spots.json').then(r=>r.ok?r.json():null).then(d=>{ if(!d) return; applyData(d); saveLocal(); }).catch(()=>{});
 
+window.addEventListener('resize',()=>build());
 build();
 </script>
 </body>
