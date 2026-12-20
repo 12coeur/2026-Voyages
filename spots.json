@@ -8,15 +8,15 @@
   "spots": [
     {
       "titre": "La Clusaz",
-      "lat": 46.177,
-      "lon": 5.8381,
+      "lat": 46.16,
+      "lon": 5.809,
       "videoId": "vzKv8l_6OUo",
       "aVerifier": 0
     },
     {
       "titre": "La Joyère",
-      "lat": 45.9551,
-      "lon": 5.7312,
+      "lat": 46.0405,
+      "lon": 5.7021,
       "videoId": "38vbupTjC8A",
       "aVerifier": 0
     },
@@ -50,8 +50,8 @@
     },
     {
       "titre": "La Clusaz",
-      "lat": 46.1429,
-      "lon": 5.5369,
+      "lat": 46.1258,
+      "lon": 5.6341,
       "videoId": "NE0codIzQ50",
       "aVerifier": 0
     },
@@ -322,13 +322,6 @@
       "aVerifier": 0
     },
     {
-      "titre": "Beg Ar Vilin",
-      "lat": 48.9978,
-      "lon": -2.0002,
-      "videoId": "CvRY3njWwsk",
-      "aVerifier": 0
-    },
-    {
       "titre": "Port Blanc",
       "lat": 49.1042,
       "lon": -1.9746,
@@ -365,8 +358,8 @@
     },
     {
       "titre": "Markstein",
-      "lat": 48.063,
-      "lon": 6.2171,
+      "lat": 48.0289,
+      "lon": 6.1588,
       "videoId": "dJFGQGBVhOs",
       "aVerifier": 0
     },
@@ -386,8 +379,8 @@
     },
     {
       "titre": "Plaine de Rouffach",
-      "lat": 48.1825,
-      "lon": 6.1199,
+      "lat": 48.191,
+      "lon": 5.9839,
       "videoId": "AiXC92-3E3Q",
       "aVerifier": 0
     },
@@ -575,8 +568,8 @@
     },
     {
       "titre": "Uff Rain",
-      "lat": 48.1142,
-      "lon": 6.1005,
+      "lat": 48.1398,
+      "lon": 6.2851,
       "videoId": "YjkNt_O60wg",
       "aVerifier": 0
     },
@@ -589,8 +582,8 @@
     },
     {
       "titre": "KB",
-      "lat": 47.9862,
-      "lon": 5.945,
+      "lat": 47.9691,
+      "lon": 6.0228,
       "videoId": "CUlXmQUFPkU",
       "aVerifier": 0
     },
@@ -598,13 +591,13 @@
       "titre": "Voegtlinshoffen",
       "lat": 48.302,
       "lon": 5.6632,
-      "videoId": "Z2SczouXUrk",
+      "videoId": "Z2SczouXUrK",
       "aVerifier": 0
     },
     {
       "titre": "Orbey",
-      "lat": 48.3105,
-      "lon": 6.2463,
+      "lat": 48.2252,
+      "lon": 6.2851,
       "videoId": "o-UAPbMHH44",
       "aVerifier": 0
     },
@@ -627,20 +620,6 @@
       "lat": 44.1204,
       "lon": 4.8178,
       "videoId": "3xZo3CTTtTU",
-      "aVerifier": 0
-    },
-    {
-      "titre": "Nouveau spot",
-      "lat": 46.0746,
-      "lon": 5.6924,
-      "videoId": "LwdRZLLam0o",
-      "aVerifier": 0
-    },
-    {
-      "titre": "Parapente",
-      "lat": 46.0083,
-      "lon": 5.8779,
-      "videoId": "40DnQYJibkc",
       "aVerifier": 0
     }
   ]
