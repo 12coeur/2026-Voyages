@@ -2,8 +2,25 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carte de France - Spots vidéo</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#c8102e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spots Vidéo">
+<meta name="application-name" content="Spots Vidéo">
+<meta name="description" content="Carte interactive des spots vidéo en France — Aï fait papillon 2026.">
+
+<!-- Icônes -->
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="mask-icon" href="icons/icon-512.png" color="#c8102e">
+
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -522,6 +539,47 @@ fetch('spots.json').then(r=>r.ok?r.json():null).then(d=>{ if(!d) return; applyDa
 
 window.addEventListener('resize',()=>build());
 build();
+/* ================= PWA ============================================== */
+let deferredPrompt = null;
+const installBar = document.getElementById('pwaInstall');
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (installBar) installBar.classList.remove('hidden');
+});
+
+document.getElementById('pwaInstallYes')?.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  console.log('[PWA] Install outcome:', outcome);
+  deferredPrompt = null;
+  installBar.classList.add('hidden');
+});
+
+document.getElementById('pwaInstallNo')?.addEventListener('click', () => {
+  installBar.classList.add('hidden');
+});
+
+window.addEventListener('appinstalled', () => {
+  console.log('[PWA] App installée ✔');
+  installBar?.classList.add('hidden');
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js', { scope: './' })
+      .then(reg => console.log('[SW] enregistré', reg.scope))
+      .catch(err => console.warn('[SW] échec', err));
+  });
+}
 </script>
+<!-- Bandeau d'installation PWA -->
+<div id="pwaInstall" class="hidden">
+  <span>📲 Installer l'application ?</span>
+  <button id="pwaInstallYes">Installer</button>
+  <button id="pwaInstallNo">Plus tard</button>
+</div>
 </body>
 </html>
